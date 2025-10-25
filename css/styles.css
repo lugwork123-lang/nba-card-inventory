@@ -1,0 +1,240 @@
+/* ---------- ROOT COLORS ---------- */
+:root {
+  --lakers-purple: #552583;
+  --lakers-gold: #FDB927;
+  --bg-dark: #0f0f0f;
+  --text-light: #f5f5f5;
+}
+
+body {
+  background: radial-gradient(circle at top, #1c1c1c, #0a0a0a);
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 10px;
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+/* ---------- INVENTORY GRID ---------- */
+.inventory {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+/* ---------- CARD COVER ---------- */
+.card {
+  position: relative;
+  background: linear-gradient(135deg, var(--lakers-purple) 60%, var(--lakers-gold) 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+  transition: transform 0.2s, box-shadow 0.3s;
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+.card img.player-photo {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 10px 12px 35px 12px;
+  background-color: rgba(0,0,0,0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.player-name {
+  font-size: 1.3em;
+  font-weight: 800;
+  color: #fff;
+}
+
+.player-position {
+  font-size: 0.85em;
+  color: var(--lakers-gold);
+}
+
+.player-tags {
+  font-size: 0.8em;
+  color: #ccc;
+  margin-top: 4px;
+}
+
+/* ---------- POWER BADGE ON CARD ---------- */
+.power-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  background: linear-gradient(135deg, #fdb927, #ffdf70);
+  color: #2b2b2b;
+  font-weight: 800;
+  font-size: 0.9em;
+  border-radius: 8px;
+  padding: 4px 8px;
+  box-shadow: 0 0 10px rgba(255,223,112,0.7);
+  text-shadow: none;
+}
+
+/* ---------- ITEM ICONS (SHOE / MENTORS) ---------- */
+.shoe-icon {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.5);
+  object-fit: contain;
+  z-index: 2;
+}
+
+.mentor-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--lakers-gold);
+  object-fit: cover;
+  margin-left: 2px;
+  z-index: 2;
+}
+
+/* spacing for multiple mentors */
+.mentor-icon + .mentor-icon {
+  right: 40px;
+}
+
+/* ---------- MODAL / DETAIL VIEW ---------- */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0,0,0,0.8);
+  z-index: 10;
+}
+.modal.active { display: flex; }
+
+.modal-content {
+  background-color: #1a1a1a;
+  border: 3px solid var(--lakers-gold);
+  border-radius: 16px;
+  width: 350px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 18px;
+  position: relative;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.modal-header {
+  text-align: center;
+}
+.modal-header img {
+  width: 150px;
+  border-radius: 12px;
+  border: 2px solid var(--lakers-gold);
+}
+.modal-header h2 {
+  margin: 10px 0 0 0;
+  font-size: 1.5em;
+  font-weight: 700;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ---------- TAG BADGES ---------- */
+.badge-container {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.badge {
+  font-size: 0.75em;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  color: #fff;
+  box-shadow: 0 0 6px rgba(0,0,0,0.4);
+}
+
+.badge[data-tag="CURRENT"] { background: linear-gradient(135deg, #a9a9a9, #d3d3d3); color:#1a1a1a;}
+.badge[data-tag="ROOKIE"] { background: linear-gradient(135deg, #00c851, #8ef195); color:#0f2010;}
+.badge[data-tag="CLASSIC"] { background: linear-gradient(135deg, #b87333, #d4a15c); color:#2b1c00;}
+.badge[data-tag="ALL-DEFENSE"] { background: linear-gradient(135deg, #0f5132, #198754); color:#e5ffe5;}
+.badge[data-tag="ALL-STAR"] { background: linear-gradient(135deg, #c41e3a, #ff5c5c); color:#fff5f5;}
+.badge[data-tag="ALL-NBA"] { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color:#e0ecff;}
+.badge[data-tag="DPOY"] { background: linear-gradient(135deg, #007b83, #00ced1); color:#e0ffff;}
+.badge[data-tag="MVP"] { background: linear-gradient(135deg, #fdb927, #ffdf70); color:#2b2b2b;}
+
+/* ---------- ATTRIBUTE BARS ---------- */
+.section-title {
+  margin-top: 12px;
+  font-size: 0.9em;
+  color: var(--lakers-gold);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.attribute {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85em;
+  margin: 3px 0;
+}
+
+.bars {
+  display: flex;
+  gap: 2px;
+}
+
+.bar {
+  width: 6px;
+  height: 10px;
+  background-color: rgba(255,255,255,0.15);
+  border-radius: 1px;
+}
+.bar.active { background-color: var(--lakers-gold); }
+
+/* ---------- POWER DISPLAY ---------- */
+.power-display {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 1.3em;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffdf70;
+  text-shadow: 0 0 10px rgba(255,223,112,0.8);
+}

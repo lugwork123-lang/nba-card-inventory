@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA Card Inventory</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<h1>My NBA Card Inventory</h1>
+
+<!-- Controls -->
+<div style="margin-bottom:15px;">
+  <input type="text" id="search-input" placeholder="Search players or tags..." style="padding:6px; width:250px;">
+  <select id="sort-select" style="margin-left:10px; padding:6px;">
+    <option value="desc">Power: High → Low</option>
+    <option value="asc">Power: Low → High</option>
+  </select>
+</div>
+
+<!-- Inventory -->
+<div class="inventory" id="inventory"></div>
+
+<!-- Modal for player details -->
+<div class="modal" id="player-modal">
+  <div class="close-btn" id="close-modal">&times;</div>
+  <div class="modal-content" id="modal-content"></div>
+</div>
+
+<!-- JS -->
+<script src="js/players.js"></script>
+<script src="js/shoes.js"></script>
+<script src="js/mentors.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
